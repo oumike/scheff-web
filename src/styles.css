@@ -1,0 +1,902 @@
+/* ===========================================================================
+   Scheff — site styles, shared with camillia-mt-web.
+
+   The visual system borrows the firmware's own vocabulary: rounded panels on a
+   dark ground, Martian Mono for headings and anything the device itself prints
+   (build names, the bracketed key legend), and plain sans for everything else. Colors are Scheff's
+   greens, dark and light, blended the way Camillia blends its themes.
+   =========================================================================== */
+
+:root {
+  color-scheme: dark;
+  --bg-main: #081410;
+  --status-top: #081810;
+  --status-bg: #102418;
+  --panel-bg: #102418;
+  --panel-alt: #203429;
+  --panel-strong: #294c39;
+  --tab-active: #5aca8b;
+  --tab-unread: #94c25a;
+  --tab-idle: #182820;
+  --divider: #25392e;
+  --divider-hi: #31694a;
+  --input-bg: #203429;
+  --input-top: #102818;
+  --accent: #5aca8b;
+  --text-main: #f6f6ff;
+  --text-dim: #b4c2cd;
+  --text-on-accent: #080c10;
+  --select-bg: #294c39;
+}
+
+:root[data-mode='light'] {
+  color-scheme: light;
+  --bg-main: #f6f6f6;
+  --status-top: #f6faf6;
+  --status-bg: #e6eee6;
+  --panel-bg: #ffffff;
+  --panel-alt: #e6eee6;
+  --panel-strong: #cdded5;
+  --tab-active: #206941;
+  --tab-unread: #6a8131;
+  --tab-idle: #e6eee6;
+  --divider: #d9e2da;
+  --divider-hi: #b4cabd;
+  --input-bg: #e6eee6;
+  --input-top: #f6faf6;
+  --accent: #206941;
+  --text-main: #182429;
+  --text-dim: #5a6973;
+  --text-on-accent: #ffffff;
+  --select-bg: #cdded5;
+}
+
+:root {
+  /* Vertical rhythm between sections. */
+  --section-gap: clamp(72px, 9vw, 128px);
+  --nav-top-h: 52px;
+  --nav-sub-h: 48px;
+  --nav-h: calc(var(--nav-top-h) + var(--nav-sub-h) + 1px);
+  --container: 1160px;
+  --measure: 62ch;
+
+  --radius-panel: 12px;
+  --radius-screen: 16px;
+  /* Buttons and toggles: the same soft rectangle the firmware draws its
+     message bubbles and config rows with, not a pill. */
+  --radius-control: 16px;
+
+  --font-display: 'Martian Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-body: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Side gutters. viewport-fit=cover lets the page run under the notch and
+     home indicator of a landscape iPhone, so the gutter grows to clear them. */
+  --gutter: 24px;
+  --gutter-l: max(var(--gutter), env(safe-area-inset-left));
+  --gutter-r: max(var(--gutter), env(safe-area-inset-right));
+}
+
+/* --- Base ---------------------------------------------------------------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body, #root { margin: 0; padding: 0; min-height: 100%; }
+html {
+  scroll-behavior: smooth;
+  /* iOS Safari otherwise inflates body text when the phone turns landscape. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  color: var(--text-main);
+  background: var(--bg-main);
+  transition: background-color .25s ease, color .25s ease;
+}
+
+img, svg { display: block; max-width: 100%; }
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+a:hover { border-bottom-color: currentColor; }
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+code, pre, .kbd { font-family: var(--font-mono); }
+
+.kbd {
+  background: var(--panel-alt);
+  border: 1px solid var(--divider);
+  border-radius: 5px;
+  padding: 1px 6px;
+  font-size: 0.85em;
+}
+
+/* One focus ring for everything. :where() keeps specificity at zero so no
+   component rule can accidentally outrank it. */
+:where(a, button, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -100px;
+  z-index: 200;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--text-on-accent);
+  font-weight: 600;
+  transition: top .15s ease;
+}
+.skip-link:focus { top: 12px; }
+
+/* Read by screen readers, not shown. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* --- Type ---------------------------------------------------------------- */
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  margin: 0 0 0.5em;
+  line-height: 1.12;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: clamp(1.7rem, 3vw, 2.55rem);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+}
+
+h2 {
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  letter-spacing: -0.035em;
+}
+
+h3 {
+  font-size: 1rem;
+  letter-spacing: -0.02em;
+}
+
+p { margin: 0 0 1em; color: var(--text-dim); }
+p:last-child { margin-bottom: 0; }
+
+.measure { max-width: var(--measure); }
+
+/* --- Layout -------------------------------------------------------------- */
+
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--gutter-r) 0 var(--gutter-l);
+}
+
+section { padding: var(--section-gap) 0; }
+section[id] { scroll-margin-top: calc(var(--nav-h) + 16px); }
+section[id]:focus { outline: none; }
+
+/* Alternating ground instead of a hairline between every section. */
+.band {
+  background: var(--panel-bg);
+  border-top: 1px solid var(--divider);
+  border-bottom: 1px solid var(--divider);
+}
+
+.grid {
+  display: grid;
+  gap: 18px;
+  margin-top: 40px;
+}
+
+/* --- Panels -------------------------------------------------------------- */
+
+.panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-panel);
+  padding: 20px 22px;
+}
+.band .panel { background: var(--bg-main); }
+
+.notice {
+  margin-top: 24px;
+  border-color: var(--accent);
+  color: var(--text-main);
+}
+
+/* --- Buttons ------------------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: var(--radius-control);
+  background: var(--accent);
+  color: var(--text-on-accent);
+  border: 1px solid var(--accent);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition: transform .08s ease, opacity .15s ease;
+}
+.btn:hover { opacity: 0.9; border-bottom-color: var(--accent); }
+.btn:active { transform: translateY(1px); }
+.btn[disabled] { opacity: 0.55; cursor: default; }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-main);
+  border-color: var(--divider-hi);
+}
+.btn-ghost:hover { border-bottom-color: var(--divider-hi); }
+
+.mode-toggle {
+  display: inline-flex;
+  border: 1px solid var(--divider-hi);
+  border-radius: var(--radius-control);
+  padding: 3px;
+  gap: 2px;
+  background: var(--panel-bg);
+}
+.mode-toggle button {
+  padding: 6px 14px;
+  border-radius: var(--radius-control);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  color: var(--text-dim);
+}
+.mode-toggle button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--text-on-accent);
+}
+.mode-toggle button[disabled] { opacity: 0.4; cursor: not-allowed; }
+.mode-toggle-sm button { padding: 4px 11px; font-size: 0.72rem; }
+
+/* --- Nav ----------------------------------------------------------------- */
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--bg-main) 88%, transparent);
+  backdrop-filter: saturate(130%) blur(10px);
+  border-bottom: 1px solid var(--divider);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 var(--gutter-r) 0 var(--gutter-l);
+}
+.nav-top-inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  height: var(--nav-top-h);
+}
+.nav-top-inner > :last-child { justify-self: end; }
+.nav-sub { border-top: 1px solid var(--divider-hi); }
+.nav-sub-inner { height: var(--nav-sub-h); }
+
+.brand {
+  display: flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border-bottom: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.92rem;
+  letter-spacing: -0.03em;
+  color: var(--text-main);
+}
+.brand-lead { color: var(--text-dim); font-weight: 400; white-space: pre; }
+.brand[aria-current] { background: var(--panel-alt); box-shadow: inset 0 -2px 0 var(--accent); }
+@media (hover: hover) { .brand:hover { background: var(--panel-alt); } }
+.brand-mark { flex: none; width: 26px; height: 26px; border-radius: 6px; }
+.brands { display: flex; align-items: center; gap: 6px; white-space: nowrap; min-width: 0; }
+
+.nav-sub-inner { overflow-x: auto; scrollbar-width: none; }
+.nav-sub-inner::-webkit-scrollbar { display: none; }
+.nav-sub ul {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  white-space: nowrap;
+}
+.nav-sub a {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  padding: 6px 9px;
+  border-radius: 7px;
+  border-bottom: 0;
+  color: var(--text-dim);
+}
+@media (hover: hover) { .nav-sub a:hover { color: var(--text-main); background: var(--panel-alt); } }
+.nav-sub a b { color: var(--accent); font-weight: 600; }
+
+.nav-external { margin-left: auto; padding-left: 14px; border-left: 1px solid var(--divider); }
+.nav-external a b { color: inherit; }
+
+/* Five full product names need a wide window: below it, drop the shared lead-in. */
+@media (max-width: 1240px) { .brand-lead { display: none; } }
+@media (max-width: 760px) {
+  .nav-top-inner { grid-template-columns: minmax(0, 1fr) auto; }
+  .brands { overflow-x: auto; scrollbar-width: none; }
+  .brand { padding: 6px 8px; font-size: 0.85rem; }
+  .brand-mark { display: none; }
+}
+
+@media (max-width: 460px) {
+  :root { --gutter: 16px; }
+  .brands { gap: 2px; }
+  .brand { padding: 6px 6px; font-size: 0.8rem; }
+  .mode-toggle-sm button { padding: 4px 9px; }
+}
+
+/* --- Hero ---------------------------------------------------------------- */
+
+.hero {
+  padding-top: clamp(44px, 6vw, 76px);
+  padding-bottom: clamp(48px, 6vw, 76px);
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+
+.hero-copy { min-width: 0; }
+.hero .lede {
+  font-size: clamp(1rem, 1.3vw, 1.12rem);
+  max-width: 52ch;
+  margin-bottom: 0;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+/* An actual capture off the hardware, in a bezel. The panel is sized by the
+   image's own 4:3 and kept pixel-doubled rather than smoothed, so it reads as
+   a 320x240 LCD instead of a blurry upscale. */
+.hero-screen {
+  min-width: 0;
+  margin: 0;
+}
+.hero-screen img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-screen);
+  border: 1px solid var(--divider-hi);
+  image-rendering: pixelated;
+  background: #000;
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--panel-alt) 55%, transparent);
+}
+.hero-screen figcaption {
+  margin: 18px 0 0;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
+
+/* There are no captures yet, so the heroes draw the OLED as text: white on
+   black at the panel's 2:1, like the 128x64 on the board. */
+.oled {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  aspect-ratio: 2 / 1;
+  padding: 5% 6%;
+  border-radius: var(--radius-screen);
+  border: 1px solid var(--divider-hi);
+  background: #000;
+  color: #e8f4ff;
+  font-family: var(--font-mono);
+  font-size: clamp(0.78rem, 1.9vw, 1.12rem);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--panel-alt) 55%, transparent);
+}
+.oled span:first-child { font-weight: 500; }
+
+/* Two columns hold down to an iPad in portrait and a phone on its side; on
+   those the stacked layout put a full-width capture under the copy, so the
+   screen filled a landscape phone on its own. */
+@media (max-width: 720px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .oled { font-size: clamp(0.72rem, 3.6vw, 1.05rem); }
+  .hero-screen { width: 100%; max-width: 420px; justify-self: center; }
+}
+
+/* Short landscape screens: tighter hero so the copy and the screen both fit. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero { padding-top: 28px; padding-bottom: 40px; }
+  .hero-actions { margin-top: 20px; }
+  .hero-screen img { max-height: calc(100dvh - var(--nav-h) - 96px); width: auto; margin: 0 auto; }
+  .hero-screen figcaption { margin-top: 14px; }
+}
+
+/* --- Features ------------------------------------------------------------ */
+
+/* Plain text in two columns: the features are prose, so they read as prose
+   rather than as a wall of identical boxes. */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px clamp(32px, 6vw, 80px);
+  margin-top: 44px;
+}
+.feature h3 { color: var(--text-main); margin-bottom: 8px; }
+.feature p { margin: 0; max-width: 54ch; }
+
+@media (max-width: 720px) {
+  .feature-grid { grid-template-columns: 1fr; gap: 28px; }
+}
+
+/* --- Devices ------------------------------------------------------------- */
+
+/* A spec list, one board per row, ruled the way the firmware rules its own
+   node and config lists. Columns line up so boards compare at a glance. */
+.device-list {
+  list-style: none;
+  margin: 40px 0 0;
+  padding: 0;
+  border-bottom: 1px solid var(--divider);
+}
+
+.device {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 15rem) minmax(0, 1fr) 10rem;
+  gap: 6px 28px;
+  align-items: start;
+  padding: 18px 0;
+  border-top: 1px solid var(--divider);
+}
+
+/* Product shots come from the sellers on white, so they sit on a white tile
+   in every theme rather than as cut-outs floating on the page. */
+.device-photo {
+  width: 128px;
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  background: #fff;
+  overflow: hidden;
+}
+.device-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 4px;
+}
+
+.device-head h3 { margin: 0 0 4px; font-size: 0.95rem; }
+.device-head a { color: var(--text-main); }
+.device-head a:hover { color: var(--accent); }
+
+.device-env {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  color: var(--accent);
+}
+
+.device-desc { margin: 0; font-size: 0.94rem; }
+
+.device-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  margin: 0;
+  font-size: 0.85rem;
+  text-align: right;
+}
+.device-chip { color: var(--text-dim); }
+.device-buy { color: var(--accent); }
+
+@media (max-width: 860px) {
+  .device { grid-template-columns: 128px minmax(0, 1fr); gap: 6px 24px; }
+  .device-photo { grid-row: span 3; }
+  .device-foot { flex-direction: row; flex-wrap: wrap; justify-content: space-between; text-align: left; margin-top: 6px; }
+}
+
+/* Phones: the photo would squeeze the text column, so it goes. */
+@media (max-width: 600px) {
+  .device { grid-template-columns: 1fr; }
+  .device-photo { display: none; }
+}
+
+/* --- Flasher ------------------------------------------------------------- */
+
+.flasher {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 28px;
+  width: 75%;
+  margin: 40px 0 0;
+}
+
+.flasher esp-web-install-button {
+  --esp-tools-button-color: var(--text-on-accent);
+  --esp-tools-button-background-color: var(--accent);
+  --esp-tools-button-border-color: var(--accent);
+  --esp-tools-button-border-radius: var(--radius-control);
+}
+
+.flasher-main { min-width: 0; }
+
+.flasher-selects {
+  display: grid;
+  gap: 12px;
+}
+
+.flasher-select {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-width: 420px;
+}
+.flasher-select span {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  color: var(--text-dim);
+}
+.flasher-select select {
+  appearance: none;
+  -webkit-appearance: none;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  background-color: var(--select-bg);
+  border: 1px solid var(--divider-hi);
+  border-radius: 9px;
+  padding: 11px 38px 11px 14px;
+  cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--text-dim) 50%),
+                    linear-gradient(135deg, var(--text-dim) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 50%, calc(100% - 12px) 50%;
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+}
+
+.flasher-version-row {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.flasher-version-row select {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.flasher-row-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  border: 1px solid var(--divider-hi);
+  border-radius: 9px;
+  background: var(--panel-alt);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  padding: 0 11px;
+  white-space: nowrap;
+  text-decoration: none;
+  border-bottom: 0;
+}
+
+.flasher-row-btn:hover {
+  background: var(--select-bg);
+}
+
+.flasher-row-btn[disabled] {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.flasher-notes-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--bg-main) 34%, #000);
+  backdrop-filter: blur(4px);
+}
+
+.flasher-notes-modal-panel {
+  width: min(1100px, calc(100vw - 32px));
+  max-height: 80vh;
+  max-height: 80dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel-bg);
+  border: 1px solid var(--divider-hi);
+  border-radius: var(--radius-panel);
+  padding: 12px;
+  overflow: hidden;
+}
+
+.flasher-notes-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.flasher-notes-modal-head strong {
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  color: var(--text-main);
+}
+
+.flasher-notes-modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.flasher-notes-modal-actions a {
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+}
+
+.flasher-notes-modal-close {
+  border: 1px solid var(--divider-hi);
+  border-radius: var(--radius-control);
+  background: var(--panel-alt);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  padding: 7px 14px;
+}
+
+.flasher-notes-modal-close:hover {
+  background: var(--select-bg);
+}
+
+.flasher-notes-modal-body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--text-dim);
+  white-space: pre-wrap;
+  max-height: calc(80dvh - 96px);
+  overflow: auto;
+  padding: 6px 0 2px;
+  border-top: 1px solid var(--divider);
+}
+
+.flasher-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.browser-note {
+  margin: 10px 0 0;
+  font-size: 0.84rem;
+  color: var(--text-dim);
+}
+
+.flasher-device-image {
+  justify-self: end;
+  align-self: center;
+  max-width: 210px;
+}
+.flasher-device-image img {
+  width: 100%;
+  height: auto;
+  max-height: 180px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+@media (max-width: 700px) {
+  .flasher { grid-template-columns: 1fr; width: 100%; }
+  .flasher-device-image { justify-self: center; order: -1; }
+}
+
+/* --- First-run steps ----------------------------------------------------- */
+
+.steps {
+  list-style: none;
+  margin: 40px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+  max-width: 760px;
+}
+.steps li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 18px;
+  padding: 20px 0;
+  border-top: 1px solid var(--divider);
+}
+.steps li:last-child { border-bottom: 1px solid var(--divider); }
+.steps h3 { margin: 0 0 6px; color: var(--text-main); }
+.steps p { margin: 0; font-size: 0.94rem; }
+
+.step-n {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.12;
+  color: var(--accent);
+}
+
+/* --- Footer -------------------------------------------------------------- */
+
+footer {
+  padding: 40px 0 56px;
+  border-top: 1px solid var(--divider);
+  color: var(--text-dim);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+}
+.footer-inner p { margin: 0; }
+
+.footer-mark {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  color: var(--text-main);
+}
+
+.footer-links {
+  display: flex;
+  gap: 16px;
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+}
+
+/* Buy Me a Coffee's own button, which arrives with its own styling. This only
+   keeps it centred against the rest of the row. */
+.footer-bmc {
+  display: inline-flex;
+  align-items: center;
+}
+/* The fallback while the script loads, or if it never does. Matches the links
+   beside it rather than pretending to be the button. */
+.footer-bmc-link {
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  color: var(--accent);
+}
+
+/* --- Motion -------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* --- esp-web-tools flasher dialog ---------------------------------------- */
+/* The install dialog is Material Web inside a shadow DOM, so none of the site's
+   own selectors reach it. Custom properties do: they inherit through shadow
+   boundaries, and esp-web-tools mounts the dialog on <body> (connect.js).
+
+   But inheritance alone is not enough. esp-web-tools' own styles.js pins a light
+   palette on the dialog's :host -- surface and its containers to #fff,
+   secondary-container to #e0e0e0, --text-color to near-black -- and a :host
+   declaration on the element beats anything inherited into it. It does NOT pin
+   --md-sys-color-on-surface, which is why theming through :root alone produced
+   the worst of both: white surface, near-white text.
+
+   So the mapping is declared twice. On :root for everything that inherits
+   normally, and on ewt-install-dialog itself, where a rule from the outer
+   document outranks the component's own :host block. Everything in the dialog --
+   buttons, the select, the text field, the progress ring, the list -- draws from
+   this same token set, so
+   it follows the page between dark and light. */
+:root,
+ewt-install-dialog {
+  /* Surfaces. The dialog body is surface-container-high; the rest carry menus,
+     the select's dropdown and the text field's fill. All four are pinned to
+     white upstream, so all four have to be named here. */
+  --md-sys-color-surface: var(--panel-bg);
+  --md-sys-color-surface-container: var(--panel-bg);
+  --md-sys-color-surface-container-low: var(--panel-bg);
+  --md-sys-color-surface-container-high: var(--panel-alt);
+  --md-sys-color-surface-container-highest: var(--panel-strong);
+
+  /* Text on those surfaces. --text-color is esp-web-tools' own name for the
+     same idea and is pinned to rgba(0,0,0,.6) upstream. */
+  --md-sys-color-on-surface: var(--text-main);
+  --md-sys-color-on-surface-variant: var(--text-dim);
+  --text-color: var(--text-main);
+
+  /* Accents: buttons, links, focus rings, the progress ring, the checkbox.
+     Upstream pins primary to #03a9f4 and secondary-container to #e0e0e0. */
+  --md-sys-color-primary: var(--accent);
+  --md-sys-color-on-primary: var(--text-on-accent);
+  --md-sys-color-primary-container: var(--panel-strong);
+  --md-sys-color-secondary: var(--accent);
+  --md-sys-color-secondary-container: var(--select-bg);
+  --md-sys-color-on-secondary-container: var(--text-main);
+  --md-sys-color-tertiary: var(--accent);
+  --md-sys-color-tertiary-container: var(--panel-alt);
+
+  /* Rules and edges. */
+  --md-sys-color-outline: var(--divider-hi);
+  --md-sys-color-outline-variant: var(--divider);
+
+  /* Inverse pair, used by the snackbar-style surfaces. */
+  --md-sys-color-inverse-surface: var(--text-main);
+  --md-sys-color-inverse-on-surface: var(--bg-main);
+
+  /* Scrim and shadow stay black whatever the theme: Material applies its own
+     opacity to them, and tinting them with a palette colour muddies the dim
+     behind the dialog rather than darkening it. */
+  --md-sys-color-scrim: #000000;
+  --md-sys-color-shadow: #000000;
+
+  /* Failure states. Deliberately not drawn from the palette -- a flash that
+     went wrong should read as wrong in any theme, including the ones whose
+     accent is itself red. --danger-color is esp-web-tools' own name for it. */
+  --md-sys-color-error: #e0564f;
+  --md-sys-color-on-error-container: var(--text-main);
+  --danger-color: #e0564f;
+}
+
+/* --- OLED screens -------------------------------------------------------- */
+
+.oled-row { display: flex; justify-content: space-between; gap: 1em; }
+.oled-under { align-self: center; }
+.oled-big { align-self: center; font-size: 2.1em; font-weight: 600; line-height: 1; }
+
+.steps-note { margin-top: 28px; }
