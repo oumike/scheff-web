@@ -17,6 +17,7 @@ const versioned = repo => (env, tag) => env === 'cardputer-zero'
   : `${repo}-${env}-${tag}.bin`
 
 const WAVE_CAPTION = 'The home screen on the Waveshare walkie’s 128 × 64 OLED, drawn as text.'
+const ZERO_CAPTION = 'On the CardputerZero’s 320 × 170 screen.'
 
 export const PRODUCTS = [
   {
@@ -29,6 +30,7 @@ export const PRODUCTS = [
     assetName: (env, tag) => env === 'cardputer-zero' ? `scheff-zello-${env}-${tag}_arm64.deb` : `scheff-zello-${env}.bin`,
     lede: 'A Zello radio that fits in your pocket. It signs in to your Zello account over Wi-Fi, joins a channel, and talks both ways through the board’s own microphone and speaker. No phone and no extra hardware.',
     screen: { left: 'My Channel', right: '82%', big: 'Alex', bottom: 'RX vol 70', caption: WAVE_CAPTION },
+    photo: { src: '/screens/zello-cardputer-zero.png', width: 320, height: 170, alt: 'Scheff for Zello in My Channel, with Alex talking', caption: ZERO_CAPTION },
     features: [
       ['Push-to-talk', 'Hold the button on screen or the board’s own talk button. Prefer to tap once to start and again to stop? Turn on tap to talk.'],
       ['Text messages', 'The channel’s messages scroll by with a beep for each new one. Send your own from the device or the browser.'],
@@ -66,6 +68,7 @@ export const PRODUCTS = [
     assetName: versioned('scheff-echolink'),
     lede: 'EchoLink in your pocket. It logs in to the EchoLink directory over Wi-Fi and connects to stations, links, repeaters and conferences, talking both ways through the board’s own microphone and speaker. No PC and no radio.',
     screen: { left: 'N0CALL', right: '82%', big: '*ECHOTEST*', bottom: 'Connected vol 70', caption: WAVE_CAPTION },
+    photo: { src: '/screens/echolink-cardputer-zero.png', width: 320, height: 170, alt: 'Scheff for EchoLink transmitting to the ECHOTEST conference', caption: ZERO_CAPTION },
     features: [
       ['Connect anywhere', 'Search the live directory by callsign, description or node number, then tap a station to connect. Incoming calls are answered too.'],
       ['Push-to-talk', 'The button is green when you can talk and red while the other side is talking.'],
@@ -102,6 +105,7 @@ export const PRODUCTS = [
     assetName: versioned('scheff-m17'),
     lede: 'M17 in your pocket. It links to M17 reflectors over Wi-Fi and talks both ways in Codec 2 digital voice, through the board’s own microphone and speaker. No PC and no radio.',
     screen: { left: 'N0CALL', right: '82%', big: 'W1AW', bottom: 'RX vol 70', top: 'M17-M17 C', caption: WAVE_CAPTION },
+    photo: { src: '/screens/m17-cardputer-zero.png', width: 320, height: 170, alt: 'Scheff for M17 with W1AW talking', caption: ZERO_CAPTION },
     features: [
       ['Every reflector', 'The public M17 list is downloaded once Wi-Fi is up. Search by designator, name or host, then pick a module.'],
       ['Push-to-talk', 'The button is green when you can talk and red while someone else is, and it won’t key up over them.'],
@@ -164,6 +168,7 @@ export const PRODUCTS = [
     assetName: versioned('scheff-server'),
     lede: 'M17 on walkies that need no internet. A Heltec V4 at home stays linked to an M17 reflector over Wi-Fi and carries its voice to and from your walkies over LoRa.',
     screen: { left: 'M17-M17 C', right: '', big: 'N0CALL', under: 'on a walkie', bottom: '920.5  1 walkie', caption: 'The status screen on a Heltec V4’s OLED, drawn as text.' },
+    photo: { src: '/screens/server-v4-expansion.png', width: 240, height: 320, alt: 'The bridge linked to M17-M17 C, with N0CALL talking on a walkie', caption: 'On the Heltec V4 expansion kit’s 240 × 320 touch screen.' },
     features: [
       ['Both ways', 'Reflector voice goes out over LoRa, and a walkie’s voice goes to the reflector under its own callsign.'],
       ['One talker at a time', 'A walkie asks before it talks. The bridge says no while the reflector or another walkie is talking.'],

@@ -417,8 +417,33 @@ section[id]:focus { outline: none; }
   color: var(--text-dim);
 }
 
-/* There are no captures yet, so the heroes draw the OLED as text: white on
-   black at the panel's 2:1, like the 128x64 on the board. */
+/* The two screens share one grid cell and cross-fade. */
+.hero-screens { display: grid; min-width: 0; align-items: center; }
+.hero-screens .hero-screen {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s ease, visibility 0.6s;
+}
+.hero-screens .hero-screen[data-shown='true'] { opacity: 1; visibility: visible; }
+.hero-screen img { display: block; }
+.hero-screen img.portrait { width: auto; height: clamp(300px, 32vw, 380px); margin: 0 auto; }
+.hero-screen:has(img.portrait) figcaption { text-align: center; }
+.hero-dots { grid-row: 2; display: flex; justify-content: center; margin-top: 8px; }
+.hero-dots button { padding: 10px 6px; border: 0; background: none; cursor: pointer; }
+.hero-dots button::before {
+  content: '';
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-dim);
+  opacity: 0.45;
+}
+.hero-dots button[aria-pressed='true']::before { background: var(--text-main); opacity: 1; }
+
+/* The walkie's OLED is drawn as text rather than captured: white on black at
+   the panel's 2:1, like the 128x64 on the board. */
 .oled {
   display: flex;
   flex-direction: column;
@@ -444,7 +469,7 @@ section[id]:focus { outline: none; }
 @media (max-width: 720px) {
   .hero-inner { grid-template-columns: 1fr; }
   .oled { font-size: clamp(0.72rem, 3.6vw, 1.05rem); }
-  .hero-screen { width: 100%; max-width: 420px; justify-self: center; }
+  .hero-screens { width: 100%; max-width: 420px; justify-self: center; }
 }
 
 /* Short landscape screens: tighter hero so the copy and the screen both fit. */
